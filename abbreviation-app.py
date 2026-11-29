@@ -5,7 +5,7 @@ from bs4 import BeautifulSoup
 from docx import Document
 from pdfminer.high_level import extract_text as extract_pdf_text
 
-st.title("Abbreviation extraction from file")
+st.title("Abbreviation extraction from file - Developer")
 
 file = st.file_uploader(
     "Upload attachment:",
