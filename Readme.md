@@ -1,3 +1,5 @@
+**Live app:** https://your-app-name.streamlit.app
+
 Abbreviation Generator
 
 
