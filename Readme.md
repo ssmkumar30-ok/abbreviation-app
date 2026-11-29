@@ -1,4 +1,4 @@
-**Live app:** https://your-app-name.streamlit.app
+**Live app:** https://abbreviation-generator.streamlit.app/
 
 Abbreviation Generator
 
