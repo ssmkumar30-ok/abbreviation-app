@@ -1,22 +1,17 @@
-import streamlit as st
-from langchain_ollama import ChatOllama
-from pdfminer.high_level import extract_text as extract_pdf_text
-from docx import Document
-from bs4 import BeautifulSoup
-import pandas as pd
 import re
+
+import streamlit as st
+from bs4 import BeautifulSoup
+from docx import Document
+from pdfminer.high_level import extract_text as extract_pdf_text
 
 st.title("Abbreviation generation from file")
 
-#question = st.text_input("Enter your question:")
 file = st.file_uploader(
     "Upload attachment:",
     type=["pdf", "txt", "html", "htm", "docx"],
 )
 
-@st.cache_resource
-#def get_llm():
-    #return ChatOllama(model="qwen2.5-coder:7b", temperature=0)
 
 def read_file(uploaded):
     """Return the text content of an uploaded PDF, TXT, HTML or DOCX file."""
@@ -46,6 +41,7 @@ def read_file(uploaded):
 
     return ""
 
+
 def find_long_form(short, candidate):
     """Match the abbreviation's letters right-to-left against the preceding text."""
     s_idx, l_idx = len(short) - 1, len(candidate) - 1
@@ -64,6 +60,7 @@ def find_long_form(short, candidate):
         s_idx -= 1
     start = candidate.rfind(" ", 0, l_idx + 1) + 1
     return candidate[start:]
+
 
 def extract_abbreviations(text):
     results = {}
@@ -100,7 +97,9 @@ def extract_abbreviations(text):
 
     return results
 
+
 SMALL = {"of", "and", "the", "in", "for", "on", "to", "a", "an", "by", "with", "i"}
+
 
 def smart_title(s):
     words = s.split()
@@ -108,6 +107,7 @@ def smart_title(s):
         w if w.lower() in SMALL and i > 0 else w[0].upper() + w[1:]
         for i, w in enumerate(words)
     )
+
 
 if st.button("Submit"):
     if file is None:
@@ -120,6 +120,9 @@ if st.button("Submit"):
         results = extract_abbreviations(text)
         st.subheader("Abbreviations Found:")
         if results:
-            st.markdown("\n".join(f"- **{k}**: {smart_title(v)}" for k, v in sorted(results.items(), key=lambda kv: kv[0].lower())))
+            st.markdown("\n".join(
+                f"- **{k}**: {smart_title(v)}"
+                for k, v in sorted(results.items(), key=lambda kv: kv[0].lower())
+            ))
         else:
             st.info("No abbreviations found.")
