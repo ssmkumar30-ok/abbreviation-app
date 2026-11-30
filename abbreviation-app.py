@@ -113,7 +113,10 @@ if st.button("Submit"):
     if file is None:
         st.warning("Please upload a file.")
     else:
-        text = read_file(file)
+        with st.spinner("Reading the document..."):
+            text = read_file(file)
+        if not text:
+            st.warning("No text could be read from the file, so answering without it.")
         text = re.sub(r"-\s*\n\s*(?=[a-z])", "", text)   # rejoin hyphenated line breaks
         text = re.sub(r"\s+", " ", text)                  # tidy remaining whitespace
 
